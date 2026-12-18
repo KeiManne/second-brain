@@ -1,0 +1,16 @@
+filters:
+  and:
+    - note.categories.contains(link("Reflections"))
+    - '!file.name.contains("Template")'
+    - '!file.inFolder("Private")'
+    - '!file.inFolder("Wiki")'
+views:
+  - type: table
+    name: Reflections
+    order:
+      - file.name
+      - date
+      - description
+    sort:
+      - property: date
+        direction: DESC

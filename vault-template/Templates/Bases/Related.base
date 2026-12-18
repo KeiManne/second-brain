@@ -1,0 +1,16 @@
+filters:
+  and:
+    - file.path != this.file.path
+    - '!file.inFolder("Wiki")'
+    - '!file.inFolder("Private")'
+views:
+  - type: table
+    name: Related
+    filters:
+      or:
+        - file.hasLink(this)
+        - this.file.hasLink(file)
+    order:
+      - file.name
+      - file.mtime
+    limit: 20

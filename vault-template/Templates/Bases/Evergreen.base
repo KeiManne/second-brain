@@ -1,0 +1,16 @@
+filters:
+  and:
+    - note.categories.contains(link("Evergreen"))
+    - '!file.name.contains("Template")'
+    - '!file.inFolder("Private")'
+    - '!file.inFolder("Wiki")'
+views:
+  - type: table
+    name: Evergreen
+    order:
+      - file.name
+      - description
+      - created
+    sort:
+      - property: created
+        direction: DESC

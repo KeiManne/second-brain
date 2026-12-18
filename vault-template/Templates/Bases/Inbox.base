@@ -1,0 +1,22 @@
+filters:
+  and:
+    - tags.contains("inbox")
+    - '!file.name.contains("Template")'
+    - '!file.inFolder("Private")'
+properties:
+  file.name:
+    displayName: Capture
+  note.source:
+    displayName: Source
+  note.created:
+    displayName: Captured
+views:
+  - type: table
+    name: Inbox
+    order:
+      - file.name
+      - source
+      - created
+    sort:
+      - property: created
+        direction: DESC

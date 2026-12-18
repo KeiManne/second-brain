@@ -1,0 +1,17 @@
+filters:
+  and:
+    - note.categories.contains(link("Meetings"))
+    - '!file.name.contains("Template")'
+    - '!file.inFolder("Private")'
+    - '!file.inFolder("Wiki")'
+views:
+  - type: table
+    name: Meetings
+    order:
+      - file.name
+      - date
+      - org
+      - people
+    sort:
+      - property: date
+        direction: DESC

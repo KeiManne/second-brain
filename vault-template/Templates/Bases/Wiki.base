@@ -1,0 +1,22 @@
+filters:
+  and:
+    - tags.contains("wiki")
+    - '!file.name.contains("Template")'
+    - '!file.inFolder("Private")'
+properties:
+  file.name:
+    displayName: Article
+  note.sources:
+    displayName: Sources
+  note.updated:
+    displayName: Updated
+views:
+  - type: table
+    name: Wiki
+    order:
+      - file.name
+      - sources
+      - updated
+    sort:
+      - property: updated
+        direction: DESC

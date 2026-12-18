@@ -1,0 +1,16 @@
+filters:
+  and:
+    - note.categories.contains(link("Learning"))
+    - '!file.name.contains("Template")'
+    - '!file.inFolder("Private")'
+    - '!file.inFolder("Wiki")'
+views:
+  - type: table
+    name: Learning
+    order:
+      - file.name
+      - description
+      - created
+    sort:
+      - property: created
+        direction: DESC

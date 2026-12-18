@@ -1,0 +1,29 @@
+filters:
+  and:
+    - note.categories.contains(link("Decisions"))
+    - '!file.name.contains("Template")'
+    - '!file.inFolder("Private")'
+views:
+  - type: table
+    name: Open
+    filters:
+      and:
+        - note.status == "open"
+    order:
+      - file.name
+      - decided
+      - revisit
+      - expected
+    sort:
+      - property: revisit
+        direction: ASC
+  - type: table
+    name: All
+    order:
+      - file.name
+      - decided
+      - status
+      - outcome
+    sort:
+      - property: decided
+        direction: DESC

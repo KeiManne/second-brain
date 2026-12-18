@@ -1,0 +1,16 @@
+filters:
+  and:
+    - note.categories.contains(link("Goals"))
+    - '!file.name.contains("Template")'
+    - '!file.inFolder("Private")'
+    - '!file.inFolder("Wiki")'
+views:
+  - type: table
+    name: Goals
+    order:
+      - file.name
+      - description
+      - created
+    sort:
+      - property: created
+        direction: DESC

@@ -1,0 +1,14 @@
+views:
+  - type: table
+    name: All source notes
+    filters:
+      and:
+        - '!file.inFolder("Wiki")'
+        - '!file.inFolder("Private")'
+        - '!file.inFolder("tools")'
+        - '!file.inFolder("Templates")'
+        - '!file.inFolder("Categories")'
+    order:
+      - file.name
+      - file.mtime
+      - file.path

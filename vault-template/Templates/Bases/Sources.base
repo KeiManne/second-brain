@@ -1,0 +1,17 @@
+filters:
+  and:
+    - note.categories.contains(link("Sources"))
+    - '!file.name.contains("Template")'
+    - '!file.inFolder("Private")'
+    - '!file.inFolder("Wiki")'
+views:
+  - type: table
+    name: Sources
+    order:
+      - file.name
+      - source
+      - url
+      - created
+    sort:
+      - property: created
+        direction: DESC

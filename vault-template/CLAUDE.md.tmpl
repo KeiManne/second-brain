@@ -1,0 +1,84 @@
+# CLAUDE.md: {{VAULT_NAME}} Maintainer Schema
+
+This vault separates **{{OWNER_NAME}}'s source notes** from **AI-generated synthesis (`Wiki/`)**. Built on [Andrej Karpathy's LLM Wiki](https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f), [Steph Ango's (kepano) Obsidian vault template](https://stephango.com/vault), and [Google Cloud's Open Knowledge Format (OKF)](https://github.com/GoogleCloudPlatform/knowledge-catalog/tree/main/okf).
+
+Read [AGENTS.md](AGENTS.md) first for the seven hard prohibitions.
+
+## 1. The two layers
+
+- **Source layer (immutable, human-owned):**
+  - `Inbox/`: staging area for raw captures. `Inbox/Archive/` holds captures {{OWNER_NAME}} withdrew manually.
+  - `Notes/`: {{OWNER_NAME}}'s own thoughts, dumps, goals, and decisions.
+  - `Sources/`: external articles, papers, PDFs, transcripts, clippings, and saved emails.
+  - `Meetings/`: meeting notes and transcripts.
+  - `Daily/`: daily notes and reflections.
+  - `Attachments/`: embedded images, audio, and files.
+  - `Private/`: fail-closed privacy barrier. Never indexed, served, compiled, or listed in `MANIFEST.md`.
+  - Optional feed archives (`Voice/`, `Sessions/`, `Messages/`): searchable only (under `brain` MCP `--profile code`), never compiled into or cited by `Wiki/`.
+- **Wiki layer (`Wiki/`, AI-generated and disposable):**
+  - `Wiki/concepts/`: one page per topic or mental model.
+  - `Wiki/entities/`: one page per person, organisation, product, or place (including `Wiki/entities/{{OWNER_NAME}}.md`).
+  - `Wiki/syntheses/`: cross-source analyses, filed-back query answers, and `Wiki/syntheses/Open questions.md`.
+  - `Wiki/drafts/`: outputs drafted in {{OWNER_NAME}}'s voice (`status: draft | approved | sent | dropped`).
+  - `Wiki/observations/`: weekly observation pages (`YYYY-Www.md`).
+  - `Wiki/index.md`, `Wiki/log.md`, `Wiki/corrections.md`, `Wiki/health.md` (untracked), `Wiki/.compiled.json`.
+
+## 2. Frontmatter schema (kepano + OKF)
+
+### Source frontmatter (agents set metadata only; body untouched)
+
+| Field | Purpose |
+|---|---|
+| `categories` | List of `"[[Category]]"` links (OKF `type`). Every wired source note needs at least one. |
+| `description` | One plain queryable sentence. |
+| `tags` | Kind or status tags (`inbox`, `needs-review`, `sources`, `daily`). |
+| `topics` | List of `"[[Topic]]"` wikilinks. |
+| `related` | List of `"[[Note]]"` wikilinks (never inject links into source body prose). |
+| `source` | One of `manual`, `voice`, `meeting`, `clipping`, `web`, `email`, `import`, `agent`, `message`. |
+| `url` / `via` | External provenance when applicable. |
+| `created` / `date` | Absolute ISO `YYYY-MM-DD`. |
+| `domain` | One of {{DOMAINS_LIST}}. |
+| `aliases` | Alternative names used by the duplicate guard. |
+| `wired` / `compiled` | ISO `YYYY-MM-DD` completion dates set during inbox processing. |
+| `sensitivity` | `private` (set by {{OWNER_NAME}} only, never by agents). |
+
+### Wiki frontmatter (every generated page)
+
+```yaml
+---
+generated: true
+tags: [wiki, wiki/concept]
+sources:
+  - "[[Source note]]"
+aliases: []
+description: "One-sentence summary."
+created: YYYY-MM-DD
+updated: YYYY-MM-DD
+checked:
+verified_hash:
+reviewed:
+domain: personal
+---
+```
+
+- Wiki pages never use kepano `categories` or take the filename or alias of an existing source note. If a source note already owns `<Name>`, name the wiki page `<Name> (wiki)`.
+- Pages over 8,000 words split into a short hub (`1,000` to `1,500` words) plus sibling facet pages named `<Hub> (<facet>)` linked from the hub.
+
+## 3. Integrity protocol
+
+1. Sources are ground truth; the wiki is derived and disposable.
+2. Cite every claim inline (`([[Source note]])`) and list every cited source in `sources:`.
+3. Cite source notes directly; never cite another wiki page, draft, observation page, or feed archive.
+4. Keep load-bearing facts (dates, names, numbers) exact and quote {{OWNER_NAME}}'s words sparingly and verbatim.
+5. Separate fact from inference explicitly.
+6. Surface contradictions with both citations instead of inventing consensus.
+7. Weigh detail by salience: give durable beliefs, decisions, active projects, and key relationships full prose; compress routine meeting play-by-play to one cited sentence pointing back to the source note.
+8. Split long pages over 8,000 words into a brief hub (`1,000` to `1,500` words) plus sibling facet pages (`<Subject> (<facet>)`) that never reuse their hub's aliases.
+9. Prove immutability and health mechanically: snapshot source bodies with `python3 tools/body_hash.py snapshot` before writing, verify with `python3 tools/body_hash.py compare .wire/body-hash.json` and `python3 tools/vault_check.py --stamp` afterwards, and regenerate `MANIFEST.md` with `python3 tools/manifest.py`.
+
+## 4. Core operations
+
+- **Process (`"process my inbox"`):** snapshot body hashes -> wire captures from `Inbox/` (frontmatter + one move, body untouched; tag ambiguous captures `needs-review`) -> reconcile any source notes edited since last compile -> compile concept/entity pages -> verify claims read-only against cited sources -> `vault_check.py --stamp` -> `body_hash.py compare` -> `manifest.py` -> log run in `Wiki/log.md` -> commit.
+- **Query:** call `brain` MCP `context` first, then `read` or `gather`. Cite `[[note]]` and quote passages; re-read cited sources before acting.
+- **Learning:** append human corrections in full to `Wiki/corrections.md`; add owner-only ambiguities as numbered items in `Wiki/syntheses/Open questions.md`.
+- **Writing style:** {{WRITING_STYLE_HINT}}
